@@ -83,4 +83,5 @@ celerybeat-schedule
 
 # virtualenv
 venv/
+.venv/
 ENV/
