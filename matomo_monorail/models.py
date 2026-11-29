@@ -18,6 +18,12 @@ class Request(models.Model):
     user_agent = models.TextField(blank=True)
     referer = models.TextField(blank=True)
 
+    class Meta:
+        indexes = [
+            models.Index(fields=['type', 'ip', 'created'], name='monorail_type_ip_created'),
+            models.Index(fields=['type', 'created'], name='monorail_type_created'),
+        ]
+
     def __str__(self):
         return f'{self.created} {self.type} {self.method} {self.url} {self.ip} {self.user_agent}'
 

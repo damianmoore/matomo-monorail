@@ -40,6 +40,11 @@ These need to be in your Django `settings.py` file set to the values relating to
     MATOMO_SITE_ID = 1
     MATOMO_TOKEN_AUTH = 'a35b4469f1c38d222822a32a413b1991'
 
+Optional settings, with their defaults:
+
+    MATOMO_MONORAIL_CLIENT_RETENTION_SECONDS = 86400  # delete client requests older than this (default 1 day)
+    MATOMO_MONORAIL_SERVER_RETENTION_SECONDS = 604800  # delete server requests Matomo never accepted after this (default 7 days)
+
 You need to add `matomo_monorail` to `INSTALLED_APPS`:
 
     INSTALLED_APPS = [
